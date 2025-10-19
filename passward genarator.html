@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+           
+            background: linear-gradient(135deg, #c2fcf7, #ffffff);
+            color: #fff;
+            text-align: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            
+            background: linear-gradient(145deg, #0a192f, #112240, #1b263b);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 350px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #64ffda; 
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        #show {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: #ffdd57; 
+            margin-left: 10px;
+        }
+
+        button {
+            background: #64ffda;
+            color: #0a192f;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(100, 255, 218, 0.3);
+        }
+
+        button:hover {
+            background: #ffdd57;
+            color: #0a192f;
+            transform: scale(1.08);
+            box-shadow: 0 4px 20px rgba(255, 221, 87, 0.5);
+        }
+
+        #message {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #64ffda;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Random Password Generator</h1>
+        <p>Your generated password is: <span id="show">------</span></p>
+        <button onclick="generatePassword()">Generate Password</button>
+        <button onclick="copyPassword()">Copy Password</button>
+        <p id="message"> Password copied to clipboard!</p>
+    </div>
+
+    <script>
+        function generatePassword() {
+            const passwordChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$&";
+            let password = "";
+            const passwordLength = 10; 
+
+            for (let i = 0; i < passwordLength; i++) {
+                const randomIndex = Math.floor(Math.random() * passwordChars.length);
+                password += passwordChars[randomIndex];
+            }
+
+            document.getElementById("show").textContent = password;
+            document.getElementById("message").style.visibility = "hidden";
+        }
+
+        function copyPassword() {
+            const password = document.getElementById("show").textContent;
+
+            if (password === "------") {
+                alert("Please generate a password first!");
+                return;
+            }
+
+            navigator.clipboard.writeText(password).then(() => {
+                const msg = document.getElementById("message");
+                msg.style.visibility = "visible";
+                setTimeout(() => msg.style.visibility = "hidden", 2000);
+            });
+        }
+    </script>
+</body>
+</html>
